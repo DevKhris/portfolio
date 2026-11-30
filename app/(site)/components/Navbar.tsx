@@ -1,17 +1,12 @@
 'use client';
-import { themeToggle } from '@/app/utils/themeToggle';
+import { ThemeMode, themeToggle, applyTheme } from '@/app/utils/themeToggle';
 import Link from 'next/link';
-import { MutableRefObject, ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { MenuItem } from './MenuItem';
 import { MenuToggle } from './MenuToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { isMobile } from '@/app/utils/isMobile';
-
-interface NavBarProps {
-  html: MutableRefObject<HTMLHtmlElement>;
-}
-
 const variants: Variants = {
   open: {
     opacity: 1,
@@ -25,16 +20,20 @@ const variants: Variants = {
   close: { opacity: 0, x: '-100%' },
 };
 
-export function Navbar({ html }: NavBarProps): ReactElement<any> {
+export function Navbar(): ReactElement<any> {
   const [isMobileCheck, setIsMobileCheck] = useState<boolean>(
-    isMobile(navigator.userAgent)
+    isMobile(navigator.userAgent),
   );
-
   const [active, setActive] = useState();
   const [toggleMenu, setToggleMenu] = useState<boolean>(false);
+  const [theme, setTheme] = useState<ThemeMode>('light');
+  
+  useEffect(() => {
+    applyTheme(theme);
+  });
 
   const handleThemeToggle = () => {
-    themeToggle(html);
+    setTheme((current) => themeToggle(current));
   };
 
   return (
@@ -105,8 +104,8 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
               text='// CONTACT'
             ></MenuItem>
             <ThemeToggle
+              mode={theme}
               toggle={handleThemeToggle}
-              ref={html}
               className='py-2 text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 md:hidden'
             ></ThemeToggle>
           </motion.ul>
@@ -115,7 +114,7 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
           <motion.ul>
             <ThemeToggle
               toggle={handleThemeToggle}
-              ref={html}
+              mode={theme}
               className='py-2 mx-4 text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300'
             ></ThemeToggle>
           </motion.ul>
@@ -212,7 +211,7 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
             ></MenuItem>
             <ThemeToggle
               toggle={handleThemeToggle}
-              ref={html}
+              mode={theme}
               className='block text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 md:hidden'
             ></ThemeToggle>
           </motion.ul>
@@ -221,6 +220,4 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
     </motion.header>
   );
 }
-
-
 

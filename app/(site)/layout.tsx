@@ -4,7 +4,6 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { Oswald } from 'next/font/google';
 import GoogleAnalytics from '../utils/googleAnalytics';
-import { MutableRefObject, useRef } from 'react';
 
 const font = Oswald({
   subsets: ['latin'],
@@ -15,9 +14,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const htmlRef: MutableRefObject<HTMLHtmlElement | null> = useRef(null);
   return (
-    <html className='scroll-smooth ' lang='en' ref={htmlRef}>
+    <html className='scroll-smooth ' lang='en'>
       <head>
         <link
           rel='stylesheet'
@@ -31,7 +29,7 @@ export default function RootLayout({
           <GoogleAnalytics ga_id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
         ) : null}
         <header>
-          <Navbar html={htmlRef} />
+          <Navbar />
         </header>
         <main className='md:mt-32 mt-28'>{children}</main>
         <Footer name='Christian Hernandez' />

@@ -1,13 +1,10 @@
 import type { MutableRefObject } from 'react';
+export type ThemeMode = 'light' | 'dark';
 
-export function themeToggle(ref: MutableRefObject<HTMLHtmlElement>) {
-  const themeMode = ref.current.classList.contains('dark') ? ref.current : null;
-  
-  if (themeMode) {
-    ref.current.classList.remove('dark');
-    return 'light';
-  } else {
-    ref.current.classList.add('dark');
-    return 'dark';
-  }
+export function themeToggle(current: ThemeMode): ThemeMode {
+  return current === 'light' ? 'dark' : 'light';
+}
+
+export function applyTheme(themeMode: ThemeMode): void {
+  document.documentElement.classList.toggle('dark', themeMode === 'dark');
 }
