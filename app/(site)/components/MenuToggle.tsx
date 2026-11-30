@@ -17,7 +17,7 @@ const Path = (props: any) => (
   />
 );
 
-export function MenuToggle({ toggle }: ToggleProps): ReactElement {
+export function MenuToggle({ toggle }: ToggleProps): ReactElement<any> {
   return (
     <motion.button
       whileHover={{ scale: 1.4 }}

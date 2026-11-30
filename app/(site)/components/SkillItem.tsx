@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 
-export function SkillItem({ skill }: { skill: string }): ReactElement {
+export function SkillItem({ skill }: { skill: string }): ReactElement<any> {
   const iconNamePlain = `devicon-${skill.toLowerCase()}-plain`;
   const iconNameOriginal = `devicon-${skill.toLowerCase()}-original`;
 

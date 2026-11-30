@@ -19,7 +19,7 @@ export default function ExperienceItem({
   startDate,
   endDate,
   description,
-}: ExperienceProps): ReactElement {
+}: ExperienceProps): ReactElement<any> {
   return (
     <div className='flex items-start md:gap-x-6 gap-x-4 max-w-2xl relative before:absolute before:bottom-0 before:top-[4.5rem] before:md:left-7 before:left-6 before:w-[1px] before:h-[calc(100%-50px)] before:bg-gray-100'>
       <a

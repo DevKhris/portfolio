@@ -25,7 +25,7 @@ const variants: Variants = {
   close: { opacity: 0, x: '-100%' },
 };
 
-export function Navbar({ html }: NavBarProps): ReactElement {
+export function Navbar({ html }: NavBarProps): ReactElement<any> {
   const [isMobileCheck, setIsMobileCheck] = useState<boolean>(
     isMobile(navigator.userAgent)
   );

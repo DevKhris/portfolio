@@ -4,7 +4,7 @@ import { ReactElement } from 'react';
 import getIcon from '@/app/utils/getIcon';
 import { BiEnvelope } from 'react-icons/bi';
 
-export default async function ContactSection(): Promise<ReactElement> {
+export default async function ContactSection(): Promise<ReactElement<any>> {
   const profile: ProfileType[] = await getProfile();
 
   return (

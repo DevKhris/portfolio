@@ -3,7 +3,7 @@ import { ExperienceType } from '@/types/experience';
 import ExperienceItem from '../components/ExperienceItem';
 import { ReactElement } from 'react';
 
-export default async function ExperienceSection(): Promise<ReactElement> {
+export default async function ExperienceSection(): Promise<ReactElement<any>> {
   const experience: ExperienceType[] = (await getExperience()).sort(
     (a: ExperienceType, b: ExperienceType) =>
       new Date(b?.startDate).getTime() - new Date(a?.startDate).getTime()

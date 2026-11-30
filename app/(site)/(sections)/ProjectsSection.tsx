@@ -3,7 +3,7 @@ import { getProjects } from '@/sanity/sanity.query';
 import type { ProjectType } from '@/types/project';
 import ProjectsSlider from '../components/ProjectsSlider';
 
-export default async function ProjectsSection(): Promise<ReactElement> {
+export default async function ProjectsSection(): Promise<ReactElement<any>> {
   const projects: ProjectType[] = await getProjects();
 
   return (

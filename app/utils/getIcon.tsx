@@ -10,14 +10,14 @@ import {
 type IconProps = {
   name: string;
   size?: number;
-  children?: ReactElement;
+  children?: ReactElement<any>;
 };
 
 export default function getIcon({
   name,
   size,
   children,
-}: IconProps): ReactElement {
+}: IconProps): ReactElement<any> {
   switch (name) {
     case 'linkedin':
       return <TfiLinkedin size={size}>{children}</TfiLinkedin>;

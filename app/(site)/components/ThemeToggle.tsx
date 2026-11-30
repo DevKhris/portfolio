@@ -31,7 +31,7 @@ export function ThemeToggle({
   toggle,
   mode,
   className,
-}: ThemeProps): ReactElement {
+}: ThemeProps): ReactElement<any> {
   return (
     <motion.li>
       <motion.button

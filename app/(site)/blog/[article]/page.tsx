@@ -5,6 +5,11 @@ import { getArticle } from '@/sanity/sanity.query';
 import type { PostType } from '@/types/post';
 import { PortableText } from '@portabletext/react';
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 dayjs.extend(relativeTime);
 
 type ArticleProps = {

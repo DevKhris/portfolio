@@ -4,7 +4,7 @@ interface FooterProps {
   name: string;
 }
 
-export function Footer({ name }: FooterProps): ReactElement {
+export function Footer({ name }: FooterProps): ReactElement<any> {
   return (
     <footer className='relative bottom-0 left-0 z-50 w-full md:fixed'>
       <div className='flex flex-col items-center justify-center py-4 mx-auto md:flex-row md:justify-between md:mx-4 text-zinc-400'>

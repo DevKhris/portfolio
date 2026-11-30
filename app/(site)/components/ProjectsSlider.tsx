@@ -13,7 +13,7 @@ interface ProjectProps {
 
 export default function ProjectsSlider({
   projects,
-}: ProjectProps): ReactElement {
+}: ProjectProps): ReactElement<any> {
   const settings: Settings = {
     dots: true,
     speed: 500,

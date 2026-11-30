@@ -5,7 +5,7 @@ import { getProfile } from '@/sanity/sanity.query';
 import { BiEnvelope, BiFile } from 'react-icons/bi';
 import getIcon from '@/app/utils/getIcon';
 
-export default async function AboutSection(): Promise<ReactElement> {
+export default async function AboutSection(): Promise<ReactElement<any>> {
   const profile: ProfileType[] = await getProfile();
 
   return (

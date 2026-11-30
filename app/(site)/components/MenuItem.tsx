@@ -30,7 +30,7 @@ export function MenuItem({
   className,
   active,
   text,
-}: ItemProps): ReactElement {
+}: ItemProps): ReactElement<any> {
   return (
     <motion.li
       variants={variants}

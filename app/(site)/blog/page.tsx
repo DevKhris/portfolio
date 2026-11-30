@@ -5,6 +5,11 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import { getArticles } from '@/sanity/sanity.query';
 import type { PostType } from '@/types/post';
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 dayjs.extend(relativeTime);
 
 export default async function Articles() {

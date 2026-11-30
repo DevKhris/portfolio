@@ -4,7 +4,7 @@ import { ReactElement } from 'react';
 import { Reorder } from 'framer-motion';
 import { SkillItem } from '../components/SkillItem';
 
-export default async function SkillsSection(): Promise<ReactElement> {
+export default async function SkillsSection(): Promise<ReactElement<any>> {
   const skills: SkillType[] = await getSkills();
 
   return (
