@@ -9,7 +9,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { isMobile } from '@/app/utils/isMobile';
 
 interface NavBarProps {
-  html: MutableRefObject<null>;
+  html: MutableRefObject<HTMLHtmlElement>;
 }
 
 const variants: Variants = {
@@ -29,12 +29,12 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
   const [isMobileCheck, setIsMobileCheck] = useState<boolean>(
     isMobile(navigator.userAgent)
   );
+
   const [active, setActive] = useState();
-  const [mode, setMode] = useState<string>('light');
   const [toggleMenu, setToggleMenu] = useState<boolean>(false);
 
   const handleThemeToggle = () => {
-    setMode(themeToggle(mode, html));
+    themeToggle(html);
   };
 
   return (
@@ -43,7 +43,10 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
         initial={false}
         className='flex-wrap items-center hidden w-full py-6 align-middle justify-evenly md:flex'
       >
-        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 1.2 }}>
+        <motion.div
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 1.2 }}
+        >
           <motion.ul>
             <motion.li>
               {' '}
@@ -103,7 +106,7 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
             ></MenuItem>
             <ThemeToggle
               toggle={handleThemeToggle}
-              mode={mode}
+              ref={html}
               className='py-2 text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 md:hidden'
             ></ThemeToggle>
           </motion.ul>
@@ -112,7 +115,7 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
           <motion.ul>
             <ThemeToggle
               toggle={handleThemeToggle}
-              mode={mode}
+              ref={html}
               className='py-2 mx-4 text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300'
             ></ThemeToggle>
           </motion.ul>
@@ -124,7 +127,10 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
         animate={toggleMenu ? 'open' : 'closed'}
         className='flex flex-wrap items-center w-full py-6 align-middle md:hidden justify-evenly'
       >
-        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 1.2 }}>
+        <motion.div
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 1.2 }}
+        >
           <Link href='/'>
             <span className='inline-flex text-2xl'>
               <p>{'{/'}</p>
@@ -206,7 +212,7 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
             ></MenuItem>
             <ThemeToggle
               toggle={handleThemeToggle}
-              mode={mode}
+              ref={html}
               className='block text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 md:hidden'
             ></ThemeToggle>
           </motion.ul>
@@ -215,3 +221,6 @@ export function Navbar({ html }: NavBarProps): ReactElement<any> {
     </motion.header>
   );
 }
+
+
+

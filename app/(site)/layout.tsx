@@ -15,7 +15,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const htmlRef: MutableRefObject<null> = useRef(null);
+  const htmlRef: MutableRefObject<HTMLHtmlElement | null> = useRef(null);
   return (
     <html className='scroll-smooth ' lang='en' ref={htmlRef}>
       <head>
@@ -39,3 +39,4 @@ export default function RootLayout({
     </html>
   );
 }
+

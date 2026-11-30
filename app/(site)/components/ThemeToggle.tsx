@@ -1,12 +1,12 @@
 import { Variants, motion } from "framer-motion";
-import { ReactElement } from "react";
+import { MutableRefObject, ReactElement } from "react";
 import { HiMoon, HiSun } from "react-icons/hi";
 
 type ThemeHandler = () => void;
 
 type ThemeProps = {
   toggle: ThemeHandler;
-  mode: string;
+  ref: MutableRefObject<HTMLHtmlElement>
   className: string;
 };
 
@@ -29,22 +29,25 @@ const variants: Variants = {
 
 export function ThemeToggle({
   toggle,
-  mode,
+  ref,
   className,
 }: ThemeProps): ReactElement<any> {
+    const themeMode = ref.current.classList.contains('dark') ? "dark" : "light";
+
   return (
     <motion.li>
       <motion.button
         variants={variants}
-        whileHover={{ scaleY: "20%" }}
+        whileHover={{ scaleY: '20%' }}
         whileTap={{ scale: 1 }}
         className={className}
         onClick={toggle}
-        aria-label="Theme toggler button"
-        role="button"
+        aria-label='Theme toggler button'
+        role='button'
       >
-        {mode === "light" ? <HiMoon size={24} /> : <HiSun size={24} />}
+        {themeMode === 'light' ? <HiMoon size={24} /> : <HiSun size={24} />}
       </motion.button>
     </motion.li>
   );
 }
+

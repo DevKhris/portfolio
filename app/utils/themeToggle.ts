@@ -1,12 +1,13 @@
 import type { MutableRefObject } from 'react';
 
-export function themeToggle(mode: string, ref: MutableRefObject<null>) {
-  const html = document.querySelector('html');
-  if (mode === 'dark') {
-    html?.classList.remove('dark');
+export function themeToggle(ref: MutableRefObject<HTMLHtmlElement>) {
+  const themeMode = ref.current.classList.contains('dark') ? ref.current : null;
+  
+  if (themeMode) {
+    ref.current.classList.remove('dark');
     return 'light';
   } else {
-    html?.classList.add('dark');
+    ref.current.classList.add('dark');
     return 'dark';
   }
 }
