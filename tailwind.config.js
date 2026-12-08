@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
-import plugin from 'tailwindcss/plugin'
-import flattenColorPalette from 'tailwindcss/src/util/flattenColorPalette'
-import toColorValue from 'tailwindcss/src/util/toColorValue'
+import plugin from 'tailwindcss/plugin';
+import flattenColorPalette from 'tailwindcss/src/util/flattenColorPalette';
+import toColorValue from 'tailwindcss/src/util/toColorValue';
 
 module.exports = {
   content: [
@@ -11,6 +11,16 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: [
+          'var(--font-display)',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':
@@ -39,13 +49,13 @@ module.exports = {
           300: 'BFDE43',
           400: 'A0C21B',
           500: '779407',
-        }
+        },
       },
     },
   },
   plugins: [
     plugin(function ({ matchUtilities, e, config, theme }) {
-      const textBorderSize = `--tw${config('prefix')}-text-border-size`
+      const textBorderSize = `--tw${config('prefix')}-text-border-size`;
 
       matchUtilities(
         {
@@ -54,20 +64,23 @@ module.exports = {
           }),
         },
         {
-          values: (({ DEFAULT: _, ...colors }) => colors)(flattenColorPalette(theme('borderColor'))),
+          values: (({ DEFAULT: _, ...colors }) => colors)(
+            flattenColorPalette(theme('borderColor')),
+          ),
           type: 'color',
-        }
-      )
+        },
+      );
 
       matchUtilities(
         {
           'text-border-size': (value) => ({
-            [textBorderSize]: value
+            [textBorderSize]: value,
           }),
         },
-        { values: theme('borderWidth') }
-      )
+        { values: theme('borderWidth') },
+      );
     }),
   ],
   darkMode: 'class',
 };
+

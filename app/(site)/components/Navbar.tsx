@@ -85,7 +85,7 @@ const menuItems = [
 
 export function Navbar(): ReactElement<any> {
   const [toggleMenu, setToggleMenu] = useState<boolean>(false);
-  const [theme, setTheme] = useState<ThemeMode>('light');
+  const [theme, setTheme] = useState<ThemeMode>('dark');
 
   useEffect(() => {
     applyTheme(theme);
@@ -100,7 +100,7 @@ export function Navbar(): ReactElement<any> {
       {/* Desktop Menu */}
       <motion.nav
         initial={false}
-        className='flex-wrap items-center hidden w-full py-6 align-middle justify-between px-6 lg:flex'
+        className='flex-wrap items-center hidden py-4 align-middle justify-between px-6 lg:flex'
       >
         <motion.div
           whileHover={{ scale: 1.1 }}
@@ -108,15 +108,20 @@ export function Navbar(): ReactElement<any> {
         >
           <motion.ul>
             <motion.li>
-              {' '}
               <Link href='/'>
                 <span className='inline-flex text-2xl'>
-                  <p>{'{/'}</p>
+                  <p>{'{'}</p>
+                  <p className=' text-amber-400 dark:text-emerald-400 animate-pulse'>
+                    {'/'}
+                  </p>
                   <p className='text-white'>Dev</p>
                   <p className=' text-amber-400 dark:text-emerald-400 animate-pulse'>
                     Khris
                   </p>
-                  <p>{'/}'}</p>
+                  <p className=' text-amber-400 dark:text-emerald-400 animate-pulse'>
+                    {'/'}
+                  </p>
+                  <p>{'}'}</p>
                 </span>
               </Link>
             </motion.li>
@@ -214,4 +219,7 @@ export function Navbar(): ReactElement<any> {
     </motion.header>
   );
 }
+
+
+
 

@@ -2,6 +2,7 @@ import { getExperience } from '@/sanity/sanity.query';
 import type { ExperienceType } from '@/types';
 import ExperienceItem from '../components/ExperienceItem';
 import { ReactElement } from 'react';
+import { SectionTitle } from '../(components)/SectionTitle';
 
 export default async function ExperienceSection(): Promise<ReactElement<any>> {
   const experience: ExperienceType[] = (await getExperience()).sort(
@@ -11,14 +12,12 @@ export default async function ExperienceSection(): Promise<ReactElement<any>> {
 
   return (
     <section
-      className='flex flex-col items-center justify-between text-left align-middle xl:justify-center md:scroll-mt-20 scroll-mt-20'
+      className='snap-start flex flex-col items-center justify-between text-left min-h-[calc(100dvh_-_var(--nav-h))] px-4 py-8'
       id='experience'
     >
-      <div className='z-10 pt-4 pb-4 align-middle'>
-        <h2 className='my-4 font-semibold leading-tight tracking-tight text-center md:text-5xl'>
-          EXPERIENCE
-        </h2>
-      </div>
+      <SectionTitle>
+        EXPERIENCE.
+      </SectionTitle>
       <div className='z-10 flex flex-col m-4 md:gap-y-12 md:m-0'>
         {experience?.map((experience) => (
           <ExperienceItem
@@ -36,3 +35,4 @@ export default async function ExperienceSection(): Promise<ReactElement<any>> {
     </section>
   );
 }
+

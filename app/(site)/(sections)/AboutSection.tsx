@@ -10,7 +10,7 @@ export default async function AboutSection(): Promise<ReactElement<any>> {
 
   return (
     <section
-      className='mx-8 md:align-middle md:px-6 md:h-screen md:mt-28 md:flex md:flex-row md:items-center xl:justify-center md:justify-between md:mx-16 md:scroll-mt-32 scroll-mt-28'
+      className='snap-start mx-8 md:mx-16 md:px-6 py-8 min-h-[calc(100dvh_-_var(--nav-h))] md:flex md:flex-row md:items-center xl:justify-center md:justify-between'
       id='about'
     >
       {profile && (
@@ -111,5 +111,6 @@ export default async function AboutSection(): Promise<ReactElement<any>> {
     </section>
   );
 }
+
 
 

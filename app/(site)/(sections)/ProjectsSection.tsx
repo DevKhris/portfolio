@@ -2,19 +2,19 @@ import { ReactElement } from 'react';
 import { getProjects } from '@/sanity/sanity.query';
 import type { ProjectType } from '@/types';
 import ProjectsSlider from '../components/ProjectsSlider';
+import { SectionTitle } from '../(components)/SectionTitle';
 
 export default async function ProjectsSection(): Promise<ReactElement<any>> {
   const projects: ProjectType[] = await getProjects();
 
   return (
     <section
-      className='flex flex-col items-center justify-between text-center align-middle xl:justify-center md:scroll-mt-10 scroll-mt-20'
+      className='snap-start flex flex-col items-center justify-center text-center min-h-[calc(100dvh_-_var(--nav-h))] px-4 py-8'
       id='projects'
     >
-      <h2 className='my-4 font-semibold leading-tight tracking-tight text-center md:text-5xl'>
-        FEATURED PROJECTS
-      </h2>
-
+      <SectionTitle>
+        PROJECTS.
+      </SectionTitle>
       <p className='text-zinc-200 text-1xl overflow-clip'>
         Here u can see a showcase of projects and tools i&#39;ve developed,
         designed and built
@@ -29,3 +29,5 @@ export default async function ProjectsSection(): Promise<ReactElement<any>> {
     </section>
   );
 }
+
+

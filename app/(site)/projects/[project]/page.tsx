@@ -38,7 +38,7 @@ export default async function Project({ params }: ProjectProps) {
 
   return (
     <section
-      className='flex flex-col flex-wrap flex-grow justify-evenly md:flex-row scroll-mt-32'
+      className='flex flex-col flex-wrap flex-grow justify-evenly md:flex-row  min-h-[calc(100dvh_-_var(--nav-h))] px-4 py-8 '
       key={projectItem._id}
     >
       <div className='flex flex-col'>
@@ -96,3 +96,5 @@ export default async function Project({ params }: ProjectProps) {
     </section>
   );
 }
+
+

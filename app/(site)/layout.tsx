@@ -1,14 +1,18 @@
 import './../globals.css';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { Oswald } from 'next/font/google';
+import { Archivo_Black, Bebas_Neue, JetBrains_Mono } from 'next/font/google';
 import GoogleAnalytics from '../utils/googleAnalytics';
 import { getProfileParams } from '@/sanity/sanity.query';
 import { ProfileType } from '@/types';
 
-const font = Oswald({
+const displayFont = Archivo_Black({
   subsets: ['latin'],
+  weight: '400',
+  variable: '--font-display',
 });
+const sans = Bebas_Neue({ subsets: ['latin'], variable: '--font-sans', weight: '400' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 async function getPortafolioInfo() {
   return await getProfileParams(['_id', 'fullName', '"links": socialLinks']);
@@ -25,7 +29,7 @@ export default async function RootLayout({
 
   return (
     <html
-      className='scroll-smooth'
+      className={`${displayFont.variable} ${sans.variable} ${mono.variable} scroll-smooth scroll-pt-[var(--nav-h)] snap-y snap-proximity`}
       lang='en'
     >
       <head>
@@ -35,7 +39,8 @@ export default async function RootLayout({
         ></link>
       </head>
       <body
-        className={`${font.className} text-white bg-gradient-to-r  from-dark_purple-500 via-indigo-700 to-indigo-600 dark:from-zinc-950 dark:via-stone-900 dark:to-zinc-900`}
+        className={`
+        font-sans text-white bg-gradient-to-r from-dark_purple-500 via-indigo-700 to-indigo-600 dark:from-zinc-950 dark:via-stone-900 dark:to-zinc-900`}
       >
         {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS ? (
           <GoogleAnalytics ga_id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
@@ -43,7 +48,21 @@ export default async function RootLayout({
         <header>
           <Navbar />
         </header>
-        <main className='md:mt-32 mt-28'>{children}</main>
+
+        <div
+          className='bg-grid'
+          aria-hidden='true'
+        ></div>
+        <div
+          className='scanlines'
+          aria-hidden='true'
+        ></div>
+        <div
+          className='vignette'
+          aria-hidden='true'
+        ></div>
+
+        <main className='pt-[var(--nav-h)]'>{children}</main>
         <Footer
           name={portfolioInfo?.fullName ?? ''}
           brand={'DevKhris'}

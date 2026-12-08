@@ -16,7 +16,7 @@ export default async function Articles() {
   const articles: PostType[] = await getArticles();
 
   return (
-    <section className='flex flex-row flex-wrap flex-grow md:justify-evenly md:flex-row scroll-mt-32'>
+    <section className='flex flex-row flex-wrap flex-grow md:justify-evenly md:flex-row  min-h-[calc(100dvh_-_var(--nav-h))] px-4 py-8 '>
       <div className='flex flex-row justify-center w-full mb-8'>
         <h1 className='text-5xl leading-tight uppercase'>Devlog</h1>
       </div>
@@ -69,3 +69,4 @@ export default async function Articles() {
     </section>
   );
 }
+
