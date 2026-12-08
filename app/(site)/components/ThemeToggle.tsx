@@ -1,6 +1,6 @@
 import { ThemeMode } from "@/app/utils/themeToggle";
-import { Variants, motion } from "framer-motion";
-import { MutableRefObject, ReactElement } from "react";
+import { Variants, motion } from "motion/react";
+import { ReactElement } from "react";
 import { HiMoon, HiSun } from "react-icons/hi";
 
 type ThemeHandler = () => void;

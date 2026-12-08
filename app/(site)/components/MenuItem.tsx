@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { Variants, motion } from 'framer-motion';
+import { Variants, motion } from "motion/react"
 
 type ItemProps = {
   href: string;

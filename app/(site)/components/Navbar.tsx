@@ -7,6 +7,7 @@ import { MenuItem } from './MenuItem';
 import { MenuToggle } from './MenuToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { isMobile } from '@/app/utils/isMobile';
+
 const variants: Variants = {
   open: {
     opacity: 1,
@@ -91,12 +92,12 @@ export function Navbar(): ReactElement<any> {
               active={false}
               text='// PROJECTS'
             ></MenuItem>
-            {/* <MenuItem
+            <MenuItem
               href='/blog'
               className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
               active={false}
               text='// BLOG'
-            ></MenuItem> */}
+            ></MenuItem>
             <MenuItem
               href='/#contact'
               className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'

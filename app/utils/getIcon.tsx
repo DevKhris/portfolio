@@ -18,14 +18,15 @@ export default function getIcon({
   size,
   children,
 }: IconProps): ReactElement<any> {
-  switch (name) {
-    case 'linkedin':
-      return <TfiLinkedin size={size}>{children}</TfiLinkedin>;
-    case 'twitter':
-      return <TfiTwitterAlt size={size}>{children}</TfiTwitterAlt>;
-    case 'github':
-      return <TfiGithub size={size}>{children}</TfiGithub>;
-    default:
-      return <TfiAlert size={size}>{children}</TfiAlert>;
-  }
+  const icons = {
+    linkedin: <TfiLinkedin size={size}>{children}</TfiLinkedin>,
+    twitter: <TfiTwitterAlt size={size}>{children}</TfiTwitterAlt>,
+    github: <TfiGithub size={size}>{children}</TfiGithub>,
+    default: <TfiAlert size={size}>{children}</TfiAlert>,
+  };
+
+  return icons[name];
 }
+
+
+

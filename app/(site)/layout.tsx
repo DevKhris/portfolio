@@ -32,7 +32,7 @@ export default function RootLayout({
           <Navbar />
         </header>
         <main className='md:mt-32 mt-28'>{children}</main>
-        <Footer name='Christian Hernandez' />
+        <Footer name='Christian Hernandez' brand='DevKhris' brandLink='' />
       </body>
     </html>
   );

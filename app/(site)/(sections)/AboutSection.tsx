@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { ReactElement } from 'react';
-import { ProfileType } from '@/types/profile';
+import type { ProfileType } from '@/types';
 import { getProfile } from '@/sanity/sanity.query';
 import { BiEnvelope, BiFile } from 'react-icons/bi';
 import getIcon from '@/app/utils/getIcon';
@@ -29,11 +29,11 @@ export default async function AboutSection(): Promise<ReactElement<any>> {
             </div>
             <div className='flex-col flex-wrap items-center order-2 md:flex md:order-2'>
               <Image
-                className='object-cover bg-transparent bg-top border-none rounded-full aspect-square drop-shadow-lg'
+                className='object-cover bg-transparent bg-top border-none rounded-full aspect-square drop-shadow-lg border-5 '
                 src={data.profileImage.image}
-                width={400}
-                height={400}
-                quality={90}
+                width={500}
+                height={500}
+                quality={80}
                 alt={data.profileImage.alt ?? ''}
                 blurDataURL='data:iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8//dvPQAJdgN6GL8JXgAAAABJRU5ErkJggg=='
                 placeholder='blur'

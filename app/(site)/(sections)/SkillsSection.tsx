@@ -1,7 +1,7 @@
 import { getSkills } from '@/sanity/sanity.query';
-import { SkillType } from '@/types/skills';
+import { SkillType } from '@/types';
 import { ReactElement } from 'react';
-import { Reorder } from 'framer-motion';
+import { Reorder } from "motion/react"
 import { SkillItem } from '../components/SkillItem';
 
 export default async function SkillsSection(): Promise<ReactElement<any>> {

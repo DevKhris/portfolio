@@ -1,5 +1,5 @@
 import { getExperience } from '@/sanity/sanity.query';
-import { ExperienceType } from '@/types/experience';
+import type { ExperienceType } from '@/types';
 import ExperienceItem from '../components/ExperienceItem';
 import { ReactElement } from 'react';
 

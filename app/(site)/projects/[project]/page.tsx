@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { getProject } from '@/sanity/sanity.query';
-import type { ProjectType } from '@/types/project';
+import type { ProjectType } from '@/types';
 import { PortableText } from '@portabletext/react';
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.

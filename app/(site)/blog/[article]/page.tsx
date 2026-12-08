@@ -2,7 +2,7 @@ import Image from 'next/image';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { getArticle } from '@/sanity/sanity.query';
-import type { PostType } from '@/types/post';
+import type { PostType } from '@/types';
 import { PortableText } from '@portabletext/react';
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.

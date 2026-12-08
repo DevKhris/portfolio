@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { getProjects } from '@/sanity/sanity.query';
-import type { ProjectType } from '@/types/project';
+import type { ProjectType } from '@/types';
 import ProjectsSlider from '../components/ProjectsSlider';
 
 export default async function ProjectsSection(): Promise<ReactElement<any>> {
