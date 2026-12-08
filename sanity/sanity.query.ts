@@ -1,13 +1,17 @@
 import { groq } from 'next-sanity';
 import client from './sanity.client';
-import type { ProfileType } from '@/types/profile';
-import type { SkillType } from '@/types/skills';
-import type { ExperienceType } from './../types/experience';
-import type { ProjectType } from '@/types/project';
-import type { PostType } from '@/types/post';
+import type {
+  ProfileType,
+  SkillType,
+  ExperienceType,
+  ProjectType,
+  PostType,
+} from '@/types';
 
-export async function getProfile(): Promise<ProfileType[]> {
-  return await client.fetch(groq`*[_type == "profile"]{
+export async function getProfile(): Promise<ProfileType> {
+  return await client
+    .fetch(
+      groq`*[_type == "profile"][0]{
     _id,
     fullName,
     headline,
@@ -15,8 +19,32 @@ export async function getProfile(): Promise<ProfileType[]> {
     shortBio,
     email,
     "resumeURL": resume.asset->url,
-    socialLinks,
-  }`);
+    "links": socialLinks,
+  }`,
+    )
+    .then((data) => data as ProfileType);
+}
+
+export async function getProfileParams(params: string[]): Promise<ProfileType> {
+  return await client
+    .fetch(
+      groq`*[_type == "profile"][0]{
+      ${params}
+  }`,
+    )
+    .then((data) => data as ProfileType);
+}
+
+export async function getSocialProfile(): Promise<ProfileType> {
+  return await client
+    .fetch(
+      groq`*[_type == "profile"][0]{
+    _id,
+    email,
+    "links": socialLinks,
+  }`,
+    )
+    .then((data) => data as ProfileType);
 }
 
 export async function getSkills(): Promise<SkillType[]> {
@@ -24,7 +52,7 @@ export async function getSkills(): Promise<SkillType[]> {
     groq`*[_type == "profile"]{
       _id,
       skills
-    }`
+    }`,
   );
 }
 
@@ -39,7 +67,7 @@ export async function getExperience(): Promise<ExperienceType[]> {
       description,
       startDate,
       endDate,
-    }`
+    }`,
   );
 }
 
@@ -52,7 +80,7 @@ export async function getProjects(): Promise<ProjectType[]> {
     coverImage { alt, "image": asset->url },
     tags,
     "logo": logo.asset->url
-  }`
+  }`,
   );
 }
 
@@ -67,7 +95,7 @@ export async function getProject(slug: string): Promise<ProjectType> {
     description,
     skills
   }`,
-    { slug }
+    { slug },
   );
 }
 
@@ -84,7 +112,7 @@ export async function getArticles(): Promise<PostType[]> {
       },
       tags,
       publishedDate
-    }`
+    }`,
   );
 }
 
@@ -102,6 +130,7 @@ export async function getArticle(slug: string): Promise<PostType> {
       metadata,
       publishedDate
     }`,
-    { slug }
+    { slug },
   );
 }
+

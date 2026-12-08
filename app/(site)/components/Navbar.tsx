@@ -21,6 +21,45 @@ const variants: Variants = {
   close: { opacity: 0, x: '-100%' },
 };
 
+const menuItems = [
+  {
+    text: '// ABOUT ME',
+    href: '/#about',
+    type: 'default',
+    active: true,
+  },
+  {
+    text: '// EXPERIENCE',
+    href: '/#experience',
+    type: 'default',
+    active: true,
+  },
+  {
+    text: '// SKILLS',
+    href: '/#skills',
+    type: 'default',
+    active: true,
+  },
+  {
+    text: '// PROJECTS',
+    href: '/#projects',
+    type: 'default',
+    active: true,
+  },
+  {
+    text: '// BLOG',
+    href: '/blog',
+    type: 'default',
+    active: true,
+  },
+  {
+    text: '// CONTACT',
+    href: '/#contact',
+    type: 'default',
+    active: true,
+  },
+];
+
 export function Navbar(): ReactElement<any> {
   const [isMobileCheck, setIsMobileCheck] = useState<boolean>(
     isMobile(navigator.userAgent),
@@ -28,7 +67,7 @@ export function Navbar(): ReactElement<any> {
   const [active, setActive] = useState();
   const [toggleMenu, setToggleMenu] = useState<boolean>(false);
   const [theme, setTheme] = useState<ThemeMode>('light');
-  
+
   useEffect(() => {
     applyTheme(theme);
   });
@@ -41,7 +80,7 @@ export function Navbar(): ReactElement<any> {
     <motion.header className='fixed top-0 z-50 w-full transition-colors duration-300 shadow-md backdrop-blur-3xl backdrop-filter bg-purple-950 dark:bg-zinc-950 bg-opacity-30 drop-shadow dark:bg-opacity-70'>
       <motion.nav
         initial={false}
-        className='flex-wrap items-center hidden w-full py-6 align-middle justify-evenly md:flex'
+        className='flex-wrap items-center hidden w-full py-6 align-middle justify-evenly lg:flex'
       >
         <motion.div
           whileHover={{ scale: 1.1 }}
@@ -68,42 +107,15 @@ export function Navbar(): ReactElement<any> {
           id='menu'
         >
           <motion.ul className='flex items-center justify-between space-x-4 gap-x-8'>
-            <MenuItem
-              href='/#about'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// ABOUT ME'
-            ></MenuItem>
-            <MenuItem
-              href='/#experience'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// EXPERIENCE'
-            ></MenuItem>
-            <MenuItem
-              href='/#skills'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// SKILLS'
-            ></MenuItem>
-            <MenuItem
-              href='/#projects'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// PROJECTS'
-            ></MenuItem>
-            <MenuItem
-              href='/blog'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// BLOG'
-            ></MenuItem>
-            <MenuItem
-              href='/#contact'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// CONTACT'
-            ></MenuItem>
+            {menuItems &&
+              menuItems.map((item) => (
+                <MenuItem
+                  href={item.href}
+                  className='block text-xl text-white duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
+                  active={item.active}
+                  text={item.text}
+                ></MenuItem>
+              ))}
             <ThemeToggle
               mode={theme}
               toggle={handleThemeToggle}
@@ -125,8 +137,9 @@ export function Navbar(): ReactElement<any> {
       <motion.nav
         initial={false}
         animate={toggleMenu ? 'open' : 'closed'}
-        className='flex flex-wrap items-center w-full py-6 align-middle md:hidden justify-evenly'
+        className='flex flex-wrap items-center w-full py-6 align-middle lg:hidden justify-evenly'
       >
+        {/* Mobile Menu */}
         <motion.div
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 1.2 }}
@@ -143,6 +156,7 @@ export function Navbar(): ReactElement<any> {
           </Link>
         </motion.div>
 
+        {/* Desktop Menu */}
         <motion.div className='flex h-auto md:hidden'>
           <MenuToggle
             toggle={() => setToggleMenu((toggleMenu) => !toggleMenu)}
@@ -150,8 +164,8 @@ export function Navbar(): ReactElement<any> {
         </motion.div>
 
         <motion.div
-          className={`w-full m-1 md:hidden shadow-sm duration-300 ease-in-out transition-all
-             ${toggleMenu === false ? 'hidden' : 'md:hidden'}
+          className={`w-full m-1 lg:hidden shadow-sm duration-300 ease-in-out transition-all
+             ${toggleMenu === false ? 'hidden' : 'lg:hidden'}
              `}
           id='menu'
         >
@@ -180,36 +194,15 @@ export function Navbar(): ReactElement<any> {
             }}
             className='block mx-4 mt-6 space-y-3 gap-x-4'
           >
-            <MenuItem
-              href='/#about'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// ABOUT ME'
-            ></MenuItem>
-            <MenuItem
-              href='/#experience'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// EXPERIENCE'
-            ></MenuItem>
-            <MenuItem
-              href='/#skills'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// SKILLS'
-            ></MenuItem>
-            <MenuItem
-              href='/#projects'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// PROJECTS'
-            ></MenuItem>
-            <MenuItem
-              href='/#contact'
-              className='block text-xl duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
-              active={false}
-              text='// CONTACT'
-            ></MenuItem>
+            {menuItems &&
+              menuItems.map((item) => (
+                <MenuItem
+                  href={item.href}
+                  className='block text-xl text-white duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
+                  active={item.active}
+                  text={item.text}
+                ></MenuItem>
+              ))}
             <ThemeToggle
               toggle={handleThemeToggle}
               mode={theme}

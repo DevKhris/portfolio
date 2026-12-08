@@ -6,12 +6,12 @@ interface FooterProps {
   brandLink: string;
 }
 
-export function Footer({ name, brand, brandLink }: FooterProps): ReactElement<any> {
+export function Footer({ name, brand, brandLink }: FooterProps): ReactElement<HTMLElement> {
   return (
-    <footer className='relative bottom-0 left-0 z-50 w-full md:fixed'>
-      <div className='flex flex-col items-center justify-center py-4 mx-auto md:flex-row md:justify-between md:mx-4 text-zinc-400'>
+    <footer className='w-full py-6 bg-slate-950 border-t-4 border-lime-400'>
+      <div className='flex flex-col items-center justify-center mx-auto md:flex-row md:justify-between md:mx-4 text-zinc-400 '>
         <small className='duration-200'>
-          All rights reserved &copy; {new Date().getFullYear().toLocaleString()} {brand}
+          &copy; {new Date().getFullYear()} {brand} // All rights reserved
         </small>
 
         <small className='duration-200 hover:text-white'>
@@ -20,7 +20,7 @@ export function Footer({ name, brand, brandLink }: FooterProps): ReactElement<an
             target='_blank'
             rel='noreferrer noopener'
           >
-            Developed by
+            Developed & Designed by
             <span className='text-amber-300 dark:text-teal-300 hover:text-amber-500 dark:hover:text-emerald-400 '>
               {' ' + name}
             </span>
@@ -30,3 +30,7 @@ export function Footer({ name, brand, brandLink }: FooterProps): ReactElement<an
     </footer>
   );
 }
+
+
+
+

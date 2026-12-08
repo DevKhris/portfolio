@@ -1,21 +1,33 @@
-'use client';
 import './../globals.css';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { Oswald } from 'next/font/google';
 import GoogleAnalytics from '../utils/googleAnalytics';
+import { getProfileParams } from '@/sanity/sanity.query';
+import { ProfileType } from '@/types';
 
 const font = Oswald({
   subsets: ['latin'],
 });
 
-export default function RootLayout({
+async function getPortafolioInfo() {
+  return await getProfileParams(['_id', 'fullName', '"links": socialLinks']);
+}
+
+export const instant = false;
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const portfolioInfo: ProfileType = await getPortafolioInfo();
+
   return (
-    <html className='scroll-smooth ' lang='en'>
+    <html
+      className='scroll-smooth'
+      lang='en'
+    >
       <head>
         <link
           rel='stylesheet'
@@ -32,9 +44,14 @@ export default function RootLayout({
           <Navbar />
         </header>
         <main className='md:mt-32 mt-28'>{children}</main>
-        <Footer name='Christian Hernandez' brand='DevKhris' brandLink='' />
+        <Footer
+          name={portfolioInfo?.fullName ?? ''}
+          brand={'DevKhris'}
+          brandLink={portfolioInfo?.links?.['github'] ?? ''}
+        />
       </body>
     </html>
   );
 }
+
 
