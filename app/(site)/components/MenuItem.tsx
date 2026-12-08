@@ -1,7 +1,8 @@
 import { ReactElement } from 'react';
-import { Variants, motion } from "motion/react"
+import { Variants, motion } from 'motion/react';
 
 type ItemProps = {
+  onClick?: () => void;
   href: string;
   className: string;
   active: boolean;
@@ -26,6 +27,7 @@ const variants: Variants = {
 };
 
 export function MenuItem({
+  onClick,
   href,
   className,
   active,
@@ -42,9 +44,12 @@ export function MenuItem({
         className={`
           ${className} 
           ${active ? 'text-yellow-400  dark:text-emerald-400' : ''}`}
+        onClick={onClick}
       >
         {text}
       </a>
     </motion.li>
   );
 }
+
+

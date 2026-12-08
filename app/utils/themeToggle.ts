@@ -1,4 +1,3 @@
-import type { MutableRefObject } from 'react';
 export type ThemeMode = 'light' | 'dark';
 
 export function themeToggle(current: ThemeMode): ThemeMode {

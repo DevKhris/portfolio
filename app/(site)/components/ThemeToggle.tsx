@@ -1,5 +1,5 @@
 import { ThemeMode } from "@/app/utils/themeToggle";
-import { Variants, motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ReactElement } from "react";
 import { HiMoon, HiSun } from "react-icons/hi";
 
@@ -8,24 +8,7 @@ type ThemeHandler = () => void;
 type ThemeProps = {
   toggle: ThemeHandler;
   mode: ThemeMode;
-  className: string;
-};
-
-const variants: Variants = {
-  open: {
-    x: 0,
-    opacity: 1,
-    transition: {
-      y: { stiffness: 1000, velocity: -100 },
-    },
-  },
-  closed: {
-    x: 50,
-    opacity: 0,
-    transition: {
-      y: { stiffness: 1000 },
-    },
-  },
+  className?: string;
 };
 
 export function ThemeToggle({
@@ -35,18 +18,31 @@ export function ThemeToggle({
 }: ThemeProps): ReactElement<any> {
 
   return (
-    <motion.li>
+    <motion.li className={className}>
       <motion.button
-        variants={variants}
-        whileHover={{ scaleY: '20%' }}
-        whileTap={{ scale: 1 }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
         onClick={toggle}
         aria-label='Theme toggler button'
         role='button'
+        className='relative flex h-6 w-6 items-center justify-center'
       >
-        {mode === 'light' ? <HiMoon size={24} /> : <HiSun size={24} />}
+        <AnimatePresence
+          mode='popLayout'
+          initial={false}
+        >
+          <motion.span 
+          key={mode}
+          initial={{ opacity: 0, rotate: -90, scale: 0.5}}
+          animate={{ opacity: 1, rotate: 0, scale: 1.1}}
+          exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+          transition={{ duration: 0.4, ease: 'easeInOut'}}
+          className="flex items-center justify-center"
+          >
+            {mode === 'light' ? <HiMoon size={24} /> : <HiSun size={24} />}
+          </motion.span>
+        </AnimatePresence>
       </motion.button>
     </motion.li>
   );
 }
-

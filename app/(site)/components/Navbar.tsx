@@ -6,7 +6,7 @@ import { motion, Variants } from 'framer-motion';
 import { MenuItem } from './MenuItem';
 import { MenuToggle } from './MenuToggle';
 import { ThemeToggle } from './ThemeToggle';
-import { isMobile } from '@/app/utils/isMobile';
+import { usePathname } from 'next/navigation';
 
 const variants: Variants = {
   open: {
@@ -21,50 +21,69 @@ const variants: Variants = {
   close: { opacity: 0, x: '-100%' },
 };
 
+const mobileVariants: Variants = {
+  open: {
+    clipPath: 'inset(0% 0% 0% 0% round 10px)',
+    transition: {
+      type: 'spring',
+      bounce: 0,
+      duration: 0.7,
+      delayChildren: 0.3,
+      staggerChildren: 0.05,
+    },
+  },
+  closed: {
+    clipPath: 'inset(10% 50% 90% 50% round 10px)',
+    transition: {
+      type: 'spring',
+      bounce: 0,
+      duration: 0.3,
+      delayChildren: 0.3,
+      staggerChildren: 0.05,
+    },
+  },
+};
+
 const menuItems = [
   {
     text: '// ABOUT ME',
     href: '/#about',
     type: 'default',
-    active: true,
+    active: false,
   },
   {
     text: '// EXPERIENCE',
     href: '/#experience',
     type: 'default',
-    active: true,
+    active: false,
   },
   {
     text: '// SKILLS',
     href: '/#skills',
     type: 'default',
-    active: true,
+    active: false,
   },
   {
     text: '// PROJECTS',
     href: '/#projects',
     type: 'default',
-    active: true,
+    active: false,
   },
   {
     text: '// BLOG',
     href: '/blog',
     type: 'default',
-    active: true,
+    active: false,
   },
   {
     text: '// CONTACT',
     href: '/#contact',
     type: 'default',
-    active: true,
+    active: false,
   },
 ];
 
 export function Navbar(): ReactElement<any> {
-  const [isMobileCheck, setIsMobileCheck] = useState<boolean>(
-    isMobile(navigator.userAgent),
-  );
-  const [active, setActive] = useState();
   const [toggleMenu, setToggleMenu] = useState<boolean>(false);
   const [theme, setTheme] = useState<ThemeMode>('light');
 
@@ -78,9 +97,10 @@ export function Navbar(): ReactElement<any> {
 
   return (
     <motion.header className='fixed top-0 z-50 w-full transition-colors duration-300 shadow-md backdrop-blur-3xl backdrop-filter bg-purple-950 dark:bg-zinc-950 bg-opacity-30 drop-shadow dark:bg-opacity-70'>
+      {/* Desktop Menu */}
       <motion.nav
         initial={false}
-        className='flex-wrap items-center hidden w-full py-6 align-middle justify-evenly lg:flex'
+        className='flex-wrap items-center hidden w-full py-6 align-middle justify-between px-6 lg:flex'
       >
         <motion.div
           whileHover={{ scale: 1.1 }}
@@ -106,21 +126,21 @@ export function Navbar(): ReactElement<any> {
           className='flex transition-all duration-300 ease-in-out md:flex-row md:items-center md:w-max sm:pt-2 sm:shadow-sm'
           id='menu'
         >
-          <motion.ul className='flex items-center justify-between space-x-4 gap-x-8'>
+          <motion.ul
+            className='flex items-center justify-between gap-x-4 xl:gap-x-8'
+            variants={variants}
+          >
             {menuItems &&
               menuItems.map((item) => (
                 <MenuItem
+                  key={item.href}
                   href={item.href}
                   className='block text-xl text-white duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
                   active={item.active}
                   text={item.text}
+                  onClick={() => setToggleMenu(false)}
                 ></MenuItem>
               ))}
-            <ThemeToggle
-              mode={theme}
-              toggle={handleThemeToggle}
-              className='py-2 text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 md:hidden'
-            ></ThemeToggle>
           </motion.ul>
         </motion.div>
         <motion.div>
@@ -134,12 +154,12 @@ export function Navbar(): ReactElement<any> {
         </motion.div>
       </motion.nav>
 
+      {/* Mobile Menu */}
       <motion.nav
         initial={false}
         animate={toggleMenu ? 'open' : 'closed'}
-        className='flex flex-wrap items-center w-full py-6 align-middle lg:hidden justify-evenly'
+        className='flex flex-wrap items-center w-full py-6 align-middle justify-between px-4 lg:hidden'
       >
-        {/* Mobile Menu */}
         <motion.div
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 1.2 }}
@@ -156,8 +176,7 @@ export function Navbar(): ReactElement<any> {
           </Link>
         </motion.div>
 
-        {/* Desktop Menu */}
-        <motion.div className='flex h-auto md:hidden'>
+        <motion.div className='flex h-auto lg:hidden'>
           <MenuToggle
             toggle={() => setToggleMenu((toggleMenu) => !toggleMenu)}
           ></MenuToggle>
@@ -170,43 +189,24 @@ export function Navbar(): ReactElement<any> {
           id='menu'
         >
           <motion.ul
-            variants={{
-              open: {
-                clipPath: 'inset(0% 0% 0% 0% round 10px)',
-                transition: {
-                  type: 'spring',
-                  bounce: 0,
-                  duration: 0.7,
-                  delayChildren: 0.3,
-                  staggerChildren: 0.05,
-                },
-              },
-              closed: {
-                clipPath: 'inset(10% 50% 90% 50% round 10px)',
-                transition: {
-                  type: 'spring',
-                  bounce: 0,
-                  duration: 0.3,
-                  delayChildren: 0.3,
-                  staggerChildren: 0.05,
-                },
-              },
-            }}
+            variants={mobileVariants}
             className='block mx-4 mt-6 space-y-3 gap-x-4'
           >
             {menuItems &&
               menuItems.map((item) => (
                 <MenuItem
+                  key={item.href}
                   href={item.href}
                   className='block text-xl text-white duration-300 hover:text-amber-400 dark:hover:text-emerald-400'
                   active={item.active}
                   text={item.text}
+                  onClick={() => setToggleMenu(false)}
                 ></MenuItem>
               ))}
             <ThemeToggle
               toggle={handleThemeToggle}
               mode={theme}
-              className='block text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 md:hidden'
+              className='block text-xl font-bold transition-colors dark:text-white dark:hover:text-amber-300 hover:text-emerald-300 lg:hidden'
             ></ThemeToggle>
           </motion.ul>
         </motion.div>
